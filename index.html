@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>서울역 아이소 모형</title>
+<style>
+:root{--ink:#111;--text:#3a3a3a;--sub:#6f6f6f;--line:#e3e3e3;--accent:#e5484d;--bg:#fff}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--ink);
+  font-family:Pretendard,"Pretendard Variable","Apple SD Gothic Neo","Malgun Gothic",Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+#app canvas{display:block;touch-action:none}
+#ui{position:fixed;inset:0;pointer-events:none;font-size:13px}
+#ui>*{pointer-events:auto}
+header{position:absolute;left:24px;top:20px;pointer-events:none}
+h1{font-size:24px;font-weight:500;letter-spacing:-.01em}
+h1 em{font-style:normal;font-family:"Gowun Batang","Nanum Myeongjo",serif;font-weight:400}
+header p{color:var(--sub);font-size:12px;margin-top:6px}
+aside,#info{position:absolute;top:96px;background:#fff;border:1px solid var(--line);border-radius:6px;padding:16px}
+aside{left:24px;width:232px}
+#info{right:24px;width:300px}
+h2{font-size:11px;font-weight:500;color:var(--sub);margin-bottom:10px}
+#info h2{font-size:16px;color:var(--ink);font-weight:600;margin-bottom:8px}
+#info p{color:var(--text);line-height:1.65;font-size:13px}
+dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+dl:empty{display:none}
+dt{color:var(--sub);font-size:12px}dd{font-size:12px;font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
+ul{list-style:none;padding:0;display:grid;gap:2px}
+li{display:flex;align-items:center;gap:8px;border-radius:4px;padding:3px 6px}
+li:hover{background:#f5f5f5}
+li.sel{background:#f5f5f5}
+li.sel button{color:var(--accent);font-weight:600}
+li input{accent-color:#111;margin:0}
+li button{all:unset;cursor:pointer;flex:1;padding:4px 0;font-size:13px;color:var(--text)}
+button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.chip{margin-top:12px;width:100%}
+footer{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);display:flex;gap:8px;flex-wrap:wrap;justify-content:center;max-width:calc(100% - 32px)}
+.grp{display:flex;align-items:center;gap:4px;background:#fff;border:1px solid var(--line);border-radius:6px;padding:4px}
+.grp span{color:var(--sub);font-size:11px;padding:0 6px 0 8px}
+.grp b{font-weight:500;font-size:12px;min-width:38px;font-variant-numeric:tabular-nums;color:var(--text)}
+footer button,.chip{font:inherit;font-size:12px;border:1px solid transparent;background:none;border-radius:4px;padding:6px 10px;cursor:pointer;color:var(--text)}
+footer button:hover,.chip:hover{background:#f5f5f5}
+footer button.on,.chip.on{background:#111;color:#fff}
+#b-prop.on{background:var(--accent)}
+input[type=range]{width:120px;accent-color:#111}
+#labels{position:absolute;inset:0;pointer-events:none;z-index:0}
+aside,#info,footer,header{z-index:2}
+.lab{position:absolute;left:0;top:0;pointer-events:auto;cursor:pointer;white-space:nowrap}
+.lab i{position:absolute;left:-3px;top:-3px;width:6px;height:6px;border-radius:50%;background:#111}
+.lab span{position:absolute;left:-1px;bottom:3px;padding:0 0 18px 8px;border-left:1px solid #111;font-size:12px;font-weight:500;color:#111;line-height:1;
+  text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 3px #fff}
+.lab.sel i{background:var(--accent)}.lab.sel span{color:var(--accent);border-color:var(--accent)}
+@media (max-width:900px){aside{display:none}#info{top:auto;bottom:120px;right:16px;left:16px;width:auto}header{left:16px}}
+</style>
+<script type="importmap">
+{"imports": {"three": "https://cdn.jsdelivr.net/npm/three@0.186.1/build/three.module.js",
+  "three/examples/jsm/": "https://cdn.jsdelivr.net/npm/three@0.186.1/examples/jsm/"}}
+</script>
+</head>
+<body>
+<div id="app"></div>
+<script type="module" src="./main.js"></script>
+</body>
+</html>
